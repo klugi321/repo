@@ -12,7 +12,7 @@ final as (
         {{ majuscule_initiale('prenom') }} as prenom,
         {{ majuscule_initiale('nom') }} as nom,
         {{ majuscule_initiale('prenom') }} + ' ' + {{ majuscule_initiale('nom') }} as nom_complet,
-        try_convert(date, trim(date_naissance), 112) as date_naissance
+        {{ convertir_date('date_naissance') }} as date_naissance
 
     from adherent
 

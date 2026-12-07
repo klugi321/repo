@@ -10,7 +10,7 @@ final as (
         trim(NO_PREST) as id_prestation,
         trim(NO_ADH) as id_adherent,
         nullif(trim(NO_PAC), '') as id_personne_a_charge,
-        try_convert(date, trim(DT_SERV)) as date_service
+        {{ convertir_date('DT_SERV') }} as date_service
 
     from prestationsantedentaire
 
