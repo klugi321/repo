@@ -12,6 +12,22 @@ models:
         data_tests: [unique, not_null]
       - name: type_assure
         description: Adhérent, Conjoint ou Enfant
+      - name: prenom
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
+      - name: nom
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
+      - name: nom_complet
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
+      - name: date_naissance
+        config:
+          meta:
+            masque: 'default()'
   - name: dimcodeservice
     description: Dimension code de service dentaire
     columns:

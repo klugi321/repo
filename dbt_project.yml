@@ -22,9 +22,11 @@ models:
   my_dbt_project:
     +materialized: table
     silver:
+      +post-hook: "{{ appliquer_masques() }}"
       +schema: silver
       +materialized: table
     gold:
+      +post-hook: "{{ appliquer_masques() }}"
       +schema: gold
       +materialized: table
 

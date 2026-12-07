@@ -16,7 +16,22 @@ models:
               arguments:
                 to: ref('silver_groupe')
                 field: id_groupe
+      - name: prenom
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
+      - name: nom
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
+      - name: nom_complet
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
       - name: date_naissance
+        config:
+          meta:
+            masque: 'default()'
         data_tests: [not_null]
   - name: silver_personneacharge
     description: Personnes à charge nettoyées (lien décodé en Conjoint / Enfant)
@@ -29,6 +44,22 @@ models:
               arguments:
                 to: ref('silver_adherent')
                 field: id_adherent
+      - name: prenom
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
+      - name: nom
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
+      - name: nom_complet
+        config:
+          meta:
+            masque: 'partial(1,"XXXXX",0)'
+      - name: date_naissance
+        config:
+          meta:
+            masque: 'default()'
       - name: lien
         data_tests:
           - accepted_values:
