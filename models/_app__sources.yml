@@ -2,7 +2,7 @@ version: 2
 sources:
   - name: dbo
     description: Source data from dbo
-    database: Lakehouse_Demo
+    database: LH_DEV
     schema: dbo
     tables:
       - name: adherent
