@@ -1,0 +1,78 @@
+version: 2
+models:
+  - name: adherent
+    description: Model adherent
+    columns:
+      - name: id_adherent
+        description: Column id_adherent in adherent
+      - name: id_groupe
+        description: Column id_groupe in adherent
+      - name: prenom
+        description: Column prenom in adherent
+      - name: nom
+        description: Column nom in adherent
+      - name: date_naissance
+        description: Column date_naissance in adherent
+  - name: groupe
+    description: Model groupe
+    columns:
+      - name: id_groupe
+        description: Column id_groupe in groupe
+      - name: nom_groupe
+        description: Column nom_groupe in groupe
+      - name: secteur
+        description: Column secteur in groupe
+      - name: region
+        description: Column region in groupe
+  - name: personneacharge
+    description: Model personneacharge
+    columns:
+      - name: id_personne_a_charge
+        description: Column id_personne_a_charge in personneacharge
+      - name: id_adherent
+        description: Column id_adherent in personneacharge
+      - name: prenom
+        description: Column prenom in personneacharge
+      - name: nom
+        description: Column nom in personneacharge
+      - name: date_naissance
+        description: Column date_naissance in personneacharge
+      - name: lien
+        description: Column lien in personneacharge
+  - name: prestationsantedentaire
+    description: Model prestationsantedentaire
+    columns:
+      - name: NO_PREST
+        description: Column NO_PREST in prestationsantedentaire
+      - name: NO_ADH
+        description: Column NO_ADH in prestationsantedentaire
+      - name: NO_PAC
+        description: Column NO_PAC in prestationsantedentaire
+      - name: DT_SERV
+        description: Column DT_SERV in prestationsantedentaire
+  - name: prestationsantedentaireligne
+    description: Model prestationsantedentaireligne
+    columns:
+      - name: id_ligne
+        description: Column id_ligne in prestationsantedentaireligne
+      - name: id_prestation
+        description: Column id_prestation in prestationsantedentaireligne
+      - name: no_ligne
+        description: Column no_ligne in prestationsantedentaireligne
+      - name: code_service
+        description: Column code_service in prestationsantedentaireligne
+      - name: montant_reclame
+        description: Column montant_reclame in prestationsantedentaireligne
+      - name: montant_rembourse
+        description: Column montant_rembourse in prestationsantedentaireligne
+      - name: statut
+        description: Column statut in prestationsantedentaireligne
+  - name: servicesantedentaire
+    description: Model servicesantedentaire
+    columns:
+      - name: code_service
+        description: Column code_service in servicesantedentaire
+      - name: description
+        description: Column description in servicesantedentaire
+      - name: categorie
+        description: Column categorie in servicesantedentaire
