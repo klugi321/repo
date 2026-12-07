@@ -21,5 +21,14 @@ clean-targets:
 models:
   my_dbt_project:
     +materialized: table
-    staging:
-      +materialized: view
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table
+
+
+vars:
+  dimdate_debut: "2025-01-01"
+  dimdate_fin: "2027-12-31"

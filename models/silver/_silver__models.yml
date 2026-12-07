@@ -1,0 +1,87 @@
+version: 2
+models:
+  - name: silver_groupe
+    description: Groupes nettoyés (espaces et casse standardisés)
+    columns:
+      - name: id_groupe
+        data_tests: [unique, not_null]
+  - name: silver_adherent
+    description: Adhérents nettoyés (casse, nom_complet, date_naissance convertie en date)
+    columns:
+      - name: id_adherent
+        data_tests: [unique, not_null]
+      - name: id_groupe
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('silver_groupe')
+                field: id_groupe
+      - name: date_naissance
+        data_tests: [not_null]
+  - name: silver_personneacharge
+    description: Personnes à charge nettoyées (lien décodé en Conjoint / Enfant)
+    columns:
+      - name: id_personne_a_charge
+        data_tests: [unique, not_null]
+      - name: id_adherent
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('silver_adherent')
+                field: id_adherent
+      - name: lien
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Conjoint', 'Enfant']
+  - name: silver_servicesantedentaire
+    description: Services dentaires (catégorie vide remplacée par 'Non classé')
+    columns:
+      - name: code_service
+        data_tests: [unique, not_null]
+      - name: categorie
+        data_tests: [not_null]
+  - name: silver_prestationsantedentaire
+    description: Prestations avec colonnes renommées (id_prestation, id_adherent, id_personne_a_charge, date_service)
+    columns:
+      - name: id_prestation
+        data_tests: [unique, not_null]
+      - name: id_adherent
+        data_tests:
+          # Anomalie voulue : R0058 référence l'adhérent inexistant A999
+          - relationships:
+              arguments:
+                to: ref('silver_adherent')
+                field: id_adherent
+              config:
+                severity: warn
+      - name: id_personne_a_charge
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('silver_personneacharge')
+                field: id_personne_a_charge
+      - name: date_service
+        data_tests: [not_null]
+  - name: silver_prestationsantedentaireligne
+    description: Lignes de prestation dédoublonnées, montants en dollars, statut décodé
+    columns:
+      - name: id_ligne
+        data_tests: [unique, not_null]
+      - name: id_prestation
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('silver_prestationsantedentaire')
+                field: id_prestation
+      - name: code_service
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('silver_servicesantedentaire')
+                field: code_service
+      - name: statut
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Payée', 'Refusée']

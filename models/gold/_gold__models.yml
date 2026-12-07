@@ -1,0 +1,60 @@
+version: 2
+models:
+  - name: dimgroupe
+    description: Dimension groupe
+    columns:
+      - name: id_groupe
+        data_tests: [unique, not_null]
+  - name: dimassure
+    description: Dimension assuré (adhérents et personnes à charge fusionnés)
+    columns:
+      - name: id_assure
+        data_tests: [unique, not_null]
+      - name: type_assure
+        description: Adhérent, Conjoint ou Enfant
+  - name: dimcodeservice
+    description: Dimension code de service dentaire
+    columns:
+      - name: code_service
+        data_tests: [unique, not_null]
+  - name: dimdate
+    description: Dimension date générée par dbt
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+  - name: faitprestationligne
+    description: Fait au grain de la ligne de prestation
+    columns:
+      - name: id_ligne
+        data_tests: [unique, not_null]
+      - name: id_assure
+        data_tests:
+          # Anomalie voulue : R0058 (adhérent A999 inexistant)
+          - relationships:
+              arguments:
+                to: ref('dimassure')
+                field: id_assure
+              config:
+                severity: warn
+      - name: id_groupe
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dimgroupe')
+                field: id_groupe
+              config:
+                severity: warn
+      - name: code_service
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dimcodeservice')
+                field: code_service
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dimdate')
+                field: date_key
+  - name: remboursement_groupe_mois
+    description: Remboursements agrégés par groupe et par mois
